@@ -28,10 +28,12 @@ The following will help you along with implementation:
 
 ## Get all client invoices:
 
+    $client_id = 11111;
+    $api = new HarvestAPI();
     $filter = new Harvest_Invoice_Filter();
     $filter->set("status", Harvest_Invoice_Filter::UNPAID);
     $filter->set("client", $client_id);
-    $result = $this->harvest_api->getInvoices($filter);
+    $result = $api->getInvoices($filter);
     if ($result->isSuccess())
     {
         $client_invoices = $result->data;
